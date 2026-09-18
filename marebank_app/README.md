@@ -2,26 +2,41 @@
 
 Aplicação frontend local para gestão financeira pessoal.
 
-## Prerequisitos
+## Requisitos
 
-1. Clone o repositório.
-2. Entre na pasta do projeto.
-3. Instale as dependências: `npm install`.
+- Node.js 18+
+- npm 9+
 
-## Executar localmente
+## Primeiros passos
 
 ```bash
+cd marebank_app
+npm install
 npm run dev
 ```
 
-Abra a URL local exibida pelo Vite para usar a aplicação.
+A aplicação ficará disponível em:
 
-## Persistência
+- http://localhost:5173
 
-Os dados da aplicação ficam salvos no `localStorage` do navegador, então não dependem de backend externo.
+## Scripts úteis
+
+```bash
+npm run dev
+npm run build
+npm run preview
+npm run lint
+```
+
+## Observações para desenvolvimento local
+
+- O app salva os dados no `localStorage` do navegador.
+- A autenticação é simulada localmente, sem backend externo.
+- O Vite foi configurado para expor o projeto na rede local e resolver aliases como `@/` corretamente.
 
 ## Estrutura principal
 
 - `src/pages`: telas da aplicação.
 - `src/lib/local-data.js`: dados e autenticação locais.
 - `src/api/localClient.js`: cliente local usado pela app.
+- `vite.config.js`: configuração do ambiente local de desenvolvimento.
