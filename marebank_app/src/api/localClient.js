@@ -14,6 +14,17 @@ import {
   clearAuthSession,
 } from '@/lib/local-data';
 
+const DEFAULT_AUTH_USER = {
+  email: 'admin@marebank.com',
+  password: 'marebank123',
+  name: 'Usuário MareBank',
+};
+
+export const defaultLoginCredentials = {
+  email: DEFAULT_AUTH_USER.email,
+  password: DEFAULT_AUTH_USER.password,
+};
+
 export const localClient = {
   auth: {
     me: async () => {
@@ -32,10 +43,13 @@ export const localClient = {
     },
     loginViaEmailPassword: async (email, password) => {
       if (!email || !password) throw new Error('Email and password are required');
-      const user = { id: Date.now(), email, name: email.split('@')[0], role: 'user' };
-      setStoredUser(user);
-      setAuthToken('local-demo-token');
-      return user;
+      if (email === DEFAULT_AUTH_USER.email && password === DEFAULT_AUTH_USER.password) {
+        const user = { id: Date.now(), email, name: email.split('@')[0], role: 'user' };
+        setStoredUser(user);
+        setAuthToken('local-demo-token');
+        return user;
+      }
+      throw new Error('Invalid email or password');
     },
     loginWithProvider: () => {
       if (typeof window !== 'undefined') window.location.href = '/';

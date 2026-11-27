@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { localClient } from "@/api/localClient";
+import { localClient, defaultLoginCredentials } from "@/api/localClient";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -9,8 +9,8 @@ import AuthLayout from "@/components/AuthLayout";
 import GoogleIcon from "@/components/GoogleIcon";
 
 export default function Login() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState(defaultLoginCredentials.email);
+  const [password, setPassword] = useState(defaultLoginCredentials.password);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
